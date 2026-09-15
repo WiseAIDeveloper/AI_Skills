@@ -1,0 +1,4 @@
+interface:
+  display_name: "RHEL Podman EKYC Deploy"
+  short_description: "Deploy and repair EKYC on RHEL Podman"
+  default_prompt: "Use $rhel-podman-ekyc-deploy to deploy or repair the EKYC stack on lhdnapp1 and validate it."

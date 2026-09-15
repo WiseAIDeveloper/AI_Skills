@@ -1,0 +1,4 @@
+interface:
+  display_name: "JMeter MyDigi Tests"
+  short_description: "Inspect the usual MyDigi JMeter test families"
+  default_prompt: "Use $jmeter-mydigi-test to inspect or explain a MyDigi JMeter test safely."
