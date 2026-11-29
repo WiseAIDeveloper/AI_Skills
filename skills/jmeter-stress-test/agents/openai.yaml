@@ -1,0 +1,4 @@
+interface:
+  display_name: "JMeter Stress Test"
+  short_description: "Inspect, run, and analyze JMeter load tests"
+  default_prompt: "Use $jmeter-stress-test to inspect, run, and analyze JMeter load tests."

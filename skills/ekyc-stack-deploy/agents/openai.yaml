@@ -1,0 +1,4 @@
+interface:
+  display_name: "eKYC Stack Deploy"
+  short_description: "Deploy and validate eKYC application stacks"
+  default_prompt: "Use $ekyc-stack-deploy to deploy and validate eKYC application stacks."

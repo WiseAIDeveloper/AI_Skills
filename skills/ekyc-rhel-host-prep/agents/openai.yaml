@@ -1,0 +1,4 @@
+interface:
+  display_name: "eKYC RHEL Host Preparation"
+  short_description: "Prepare container storage and NVIDIA hosts"
+  default_prompt: "Use $ekyc-rhel-host-prep to prepare container storage and NVIDIA hosts."

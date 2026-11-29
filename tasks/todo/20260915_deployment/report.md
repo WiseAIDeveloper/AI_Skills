@@ -1,5 +1,36 @@
 # 现有技能分析与整合建议
 
+## 实施记录 — 2026-09-15
+
+本次检查发现 `skills/` 为空，根目录 `SKILL.md` 也不存在；下方原评审中“已实现”的描述与本次起始状态不一致。现已按建议补建四个独立技能，保留后文作为原始方案，实施状态以本节为准。
+
+- `skills/ekyc-stack-deploy/`：应用部署、远程连接、Compose／仓库、加密镜像／许可证、部署验证。
+- `skills/ekyc-rhel-host-prep/`：容器存储和 NVIDIA 主机准备，包含变更前置条件、回滚和验收。
+- `skills/jmeter-stress-test/`：通用检查、执行和结果分析，MyDigi 内容独立放入参考文档。
+- `skills/mydigi-jmeter-notion-report/`：独立 Notion 报告技能，保留原三个用例并补充边界场景。
+
+每个技能均包含规范名称一致的 `SKILL.md`、`agents/openai.yaml`、参考文档和 `evals/evals.json`，合计 24 个评估场景。四个技能通过 `quick_validate.py`；另已检查内部链接、YAML／JSON、技能名与默认提示词一致性。独立审查已逐项核对 24 个场景，未发现阻塞问题；这是指令层面的行为审查，不代表已在真实主机或 Notion 上完成集成测试。
+
+### 原始内容去向
+
+| 原始内容 | 实际落点（相对于 `skills/`） |
+| --- | --- |
+| eKYC 入口 Ground Rules／Workflow | `ekyc-stack-deploy/SKILL.md`；主机变更边界放入 `ekyc-rhel-host-prep/SKILL.md` |
+| eKYC Known Good Deployment | `ekyc-stack-deploy/references/deployment-validation.md` 历史基线 |
+| remote-access 全文 | `ekyc-stack-deploy/references/remote-access.md` |
+| compose-and-registry 检查／迁移／拉取／错误 | `ekyc-stack-deploy/references/compose-and-registry.md`；版本集合移入历史基线 |
+| deploy-and-healthcheck 加密身份／许可证 | `ekyc-stack-deploy/references/encrypted-images-and-licensing.md` |
+| deploy-and-healthcheck 部署／Face Tamper／eKYC 检查／记录 | `ekyc-stack-deploy/references/deployment-validation.md` |
+| podman-storage 全部主题 | `ekyc-rhel-host-prep/references/container-storage.md` |
+| gpu-cdi 全部主题 | `ekyc-rhel-host-prep/references/nvidia-runtime.md` |
+| JMeter 连接／测试族／合并模型／历史基线 | `jmeter-stress-test/references/mydigi.md`；通用模型同时提炼到入口 |
+| JMeter Validate Safely | `jmeter-stress-test/SKILL.md` 与 `references/result-analysis.md` |
+| JMeter Notion 分流 | `jmeter-stress-test/SKILL.md` 的 Report Findings |
+| Notion 全部决策规则／评估 | `mydigi-jmeter-notion-report/SKILL.md` 与 `evals/evals.json`；版式移至 `references/report-format.md` |
+| 旧 UI 元数据 | 四个技能各自的 `agents/openai.yaml`，统一规范名称 |
+
+缺少观察日期的 eKYC 历史值明确标注“2026-09-15 导入，原观察日期未知”，不伪造验证日期。原始 `existing_skills/` 保留用于对照；未归档、删除、连接远程主机或发布 Notion。项目 `AGENTS.md` 已按实际目录修正，移除不存在的根 `SKILL.md` 指引。
+
 ## 范围
 
 本报告评审 `existing_skills/` 下的各项技能文件，并建议如何将有用内容整合到本仓库。本文记录整合方案和章节路径清单。已新增通用技能 `skills/jmeter-stress-test/`；其他三个技能仍为建议结构。`existing_skills/` 原始材料保留供对照。

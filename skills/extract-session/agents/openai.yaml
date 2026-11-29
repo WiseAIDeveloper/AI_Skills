@@ -1,0 +1,4 @@
+interface:
+  display_name: "Extract Session"
+  short_description: "Export liveness sessions to a chosen folder"
+  default_prompt: "Use $extract-session to extract a liveness session, asking where to save it and offering /mnt5/client_issues/idfraud/mcash/ as the default."

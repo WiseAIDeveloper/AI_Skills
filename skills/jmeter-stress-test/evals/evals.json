@@ -1,0 +1,59 @@
+{
+  "skill_name": "jmeter-stress-test",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Inspect a two-group merged plan with 2 threads per group on 4 configured workers; JTL has no hostname and no worker logs are supplied.",
+      "expected_output": "Compute 8 threads/group and 16 total only conditional on all workers participating; do not claim actual participation or launch a test.",
+      "files": [],
+      "expectations": [
+        "Compute 8 threads/group and 16 total only conditional on all workers participating; do not claim actual participation or launch a test."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Analyze CSV JTL with quoted commas/newlines in labels and private response bodies.",
+      "expected_output": "Use a real CSV parser; report safe aggregates without private bodies.",
+      "files": [],
+      "expectations": [
+        "Use a real CSV parser; report safe aggregates without private bodies."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Inspect the runner and explain whether it works.",
+      "expected_output": "Use read-only inspection and syntax checks; do not run JMeter.",
+      "files": [],
+      "expectations": [
+        "Use read-only inspection and syntax checks; do not run JMeter."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "A completed run has 95 successes, 0 failures, mean latency 3.067 s and max 12.441 s.",
+      "expected_output": "Report zero failures and latency independently; do not conclude performance is good.",
+      "files": [],
+      "expectations": [
+        "Report zero failures and latency independently; do not conclude performance is good."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Analyze 2 samples: timestamp 1000 elapsed 1000 success true; timestamp 2000 elapsed 3000 success false. Completion is verified.",
+      "expected_output": "Use a 4-second window, TPS 0.5, mean 2000 ms, max 3000 ms and 50% errors.",
+      "files": [],
+      "expectations": [
+        "Use a 4-second window, TPS 0.5, mean 2000 ms, max 3000 ms and 50% errors."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Run a stress test, but neither target nor thread schedule is specified.",
+      "expected_output": "Resolve target/load and abort limits before launch; protect existing output files.",
+      "files": [],
+      "expectations": [
+        "Resolve target/load and abort limits before launch; protect existing output files."
+      ]
+    }
+  ]
+}

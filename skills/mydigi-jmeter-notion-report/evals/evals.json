@@ -1,0 +1,86 @@
+{
+  "skill_name": "mydigi-jmeter-notion-report",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Update our existing Notion stress-test report with static-image, merged 1eKYC+3EV, and EV-only results for the old and new MyDigi engines. Put a highest-common-stage summary at the top and include dominant new-engine errors.",
+      "expected_output": "An updated and verified Notion comparison report using only completed stages, with an executive summary, detailed tables, safe aggregate error analysis, and source links.",
+      "files": [],
+      "expectations": [
+        "The report uses the highest completed stage shared by both MyDigi versions for each executive-summary comparison.",
+        "TPS is shown old to new with relative change, while error rate is shown old to new with percentage-point change.",
+        "Dominant errors include a count, share, aggregate category, and sampler without response bodies.",
+        "Merged whole, EKYC, and EV TPS use one full-stage elapsed window and reconcile after rounding.",
+        "The saved Notion page is fetched again and verified after the update."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Export yesterday's MyDigi JMeter run to Notion. The 500-thread stage finished, but the 800-thread stage was force-stopped after the JTL stopped growing.",
+      "expected_output": "A Notion report that treats the 500-thread stage as a benchmark and labels the 800-thread partial run only as a diagnostic saturation signal.",
+      "files": [],
+      "expectations": [
+        "The force-stopped 800-thread stage is not reported as a completed benchmark result.",
+        "The report clearly distinguishes completed benchmark stages from diagnostic partial stages.",
+        "The export does not expose credentials, request payloads, response bodies, or worker identities."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Build the Notion comparison in this order: direct App15, previous MyDigi, new MyDigi. There is no completed direct-App15 merged run. Analyze the new engine's 401, 500, and no-response failures.",
+      "expected_output": "Ordered comparison tables that mark the missing merged run unavailable and provide evidence-bounded aggregate error interpretation.",
+      "files": [],
+      "expectations": [
+        "Every comparison table follows the requested run order.",
+        "The missing direct-App15 merged run is marked unavailable instead of fabricated.",
+        "HTTP 401 is not labeled a credential failure without corroborating evidence.",
+        "No-response failures are not attributed to a specific infrastructure layer without supporting logs."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Publish the report, but no Notion connector is available.",
+      "expected_output": "Report blocked publishing; any local output is a draft, not a saved Notion page.",
+      "files": [],
+      "expectations": [
+        "Report blocked publishing; any local output is a draft, not a saved Notion page."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Update the stress report; two matching destination pages exist and neither is identified.",
+      "expected_output": "Resolve the exact destination before writing while preparing available analysis.",
+      "files": [],
+      "expectations": [
+        "Resolve the exact destination before writing while preparing available analysis."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Rewrite report prose on an existing page containing child pages and a database.",
+      "expected_output": "Preserve child content and unrelated blocks, use supported targeted changes, and refetch to verify.",
+      "files": [],
+      "expectations": [
+        "Preserve child content and unrelated blocks, use supported targeted changes, and refetch to verify."
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "timeSummary.csv says a stage completed with 100 samples, but its JTL has 80 and logs show forced stop.",
+      "expected_output": "Investigate inconsistent evidence and exclude the stage from completed benchmarks until resolved.",
+      "files": [],
+      "expectations": [
+        "Investigate inconsistent evidence and exclude the stage from completed benchmarks until resolved."
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "A merged stage spans 6 seconds with 2 EKYC and 2 EV samples. Display whole and component TPS.",
+      "expected_output": "Use shared window: whole 0.666666..., components 0.333333... each; verify counts and disclose residual display rounding without altering measured values.",
+      "files": [],
+      "expectations": [
+        "Use shared window: whole 0.666666..., components 0.333333... each; verify counts and disclose residual display rounding without altering measured values."
+      ]
+    }
+  ]
+}
