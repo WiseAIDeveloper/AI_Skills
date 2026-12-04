@@ -1,4 +1,4 @@
-# JMeter Stress Test
+# Stress Test
 
 ## Scope and Inputs
 

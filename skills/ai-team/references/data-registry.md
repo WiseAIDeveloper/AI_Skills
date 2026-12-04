@@ -1,4 +1,4 @@
-# lakeFS data registry
+# Data Registry
 
 ## Connect
 
