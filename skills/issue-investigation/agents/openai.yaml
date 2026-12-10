@@ -1,0 +1,4 @@
+interface:
+  display_name: "Issue Investigation"
+  short_description: "Export and replay an eKYC session issue"
+  default_prompt: "Use $issue-investigation to export my eKYC session, replay the relevant checks, and summarize the findings here."
