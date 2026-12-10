@@ -1,6 +1,6 @@
 ---
 name: ai-team
-description: Set up, deploy, troubleshoot, or validate the WiseAI eKYC stack (Ekyc Engine or WiseAI AI Engine). Also use for eKYC inference checks, the data registry (lakeFS), the model registry (MLflow), eKYC RHEL container/GPU host prep, liveness or eKYC session exports, stress testing and JTL analysis (JMeter), and MyDigi performance reports in Notion.
+description: Set up, deploy, troubleshoot, or validate the WiseAI eKYC stack (Ekyc Engine or WiseAI AI Engine). Also use for ML pipeline verification, eKYC inference checks, the data registry (lakeFS), the model registry (MLflow), eKYC RHEL container/GPU host prep, liveness or eKYC session exports, stress testing and JTL analysis (JMeter), and MyDigi performance reports in Notion.
 ---
 
 # AI Team
@@ -12,6 +12,7 @@ Read the workflow that matches the requested outcome before acting. Follow a lin
 - **Ekyc Engine or WiseAI AI Engine:** Use [eKYC stack deployment](references/ekyc-stack-deploy/workflow.md) for application setup, deployment, troubleshooting, and health checks. Interpret “AI engine” as the eKYC stack when the context is WiseAI deployment.
 - **eKYC on RHEL:** Use [RHEL host preparation](references/ekyc-rhel-host-prep/workflow.md) for requested host setup or confirmed container storage or NVIDIA runtime faults.
 - Use the [eKYC inference workflow](references/ekyc-inference/workflow.md) to run a document, face, or liveness prediction check.
+- **ML Pipeline Verification:** Use the [verification workflow](references/pipeline-verification/workflow.md) to test training, evaluation, model selection, model analysis, inference, and optional registry adoption through a project adapter.
 - **Liveness or eKYC session export:** Use the [session extraction workflow](references/extract-session.md) to export stored files and matching database records through Issue Extractor.
 - **Data Registry:** Use the [lakeFS workflow](references/data-registry.md) to connect, discover datasets, and download pinned snapshots or issue folders.
 - **Model Registry:** Use the [MLflow workflow](references/model-registry.md) to find registered models and their versions.
