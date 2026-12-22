@@ -12,8 +12,17 @@ Use the standalone Issue Extractor to download every stored file for the request
 - Obtain the session ID or explicit list of IDs from the conversation. Ask for missing IDs; never choose unrelated sessions as examples.
 - Unless a destination has already been specified for this extraction, ask: “Where should I extract the session? The default is `/mnt5/client_issues/idfraud/mcash/`.” Offer the default first when the text-input tool supports suggested answers. If IDs are also missing, ask for both together.
 - An explicit destination or “use the default” answers the question. Do not ask again once answered. Wait for the destination answer before extraction; continue read-only preparation while waiting.
-- Treat the selected destination as the export root. The service creates a session-ID subfolder and adds a timestamp on collision, preserving existing exports. State the expected path before starting and report the exact returned path afterward.
 - Default to `AUTO` unless the user specifies `LIVE`, `MIMOS`, or `DEMO`. AUTO selects the first matching environment in that order.
+
+## Required export folder naming
+
+- Before submitting any export, resolve the case or session identifiers and build the required parent folder `<selected-root>/YYYY-MM-DD_<device>_case-<case-id>/`. Resolve a numeric case ID to its session UUID in the selected environment using read-only access. If the match is ambiguous, ask which session to export.
+- Use the requested export date, or today's date in `Asia/Kuala_Lumpur` if none was supplied. Format the verified manufacturer and model as lowercase, hyphen-separated words, such as `xiaomi-mi-8`. Use `unknown-device` when the device is unknown and `mixed-devices` for an unanchored batch spanning models.
+- Use the originating case ID for every session in a related batch. For a single session without a case ID, use `session-<session-uuid>` as the final component. For a batch without an originating case, use `batch`. Use letters, digits, and hyphens within each component, with underscores as separators.
+- Use a supplied final parent path as-is only when its basename matches the required format for the export. Treat a bare root or a manually named folder as a base and create the required parent beneath it. If the user requires an exact path that does not match the format, resolve the conflict before submitting an export.
+- Apply this rule to manual, temporary, and staged exports as well. Pass the full named parent explicitly as `destination` on every `POST /exports` request. Never submit a bare base path or omit `destination`. Announce the chosen parent and any default date, device label, or environment before submitting.
+- Issue Extractor creates the session UUID subfolder. On collision, it appends `_YYYYMMDDTHHMMSS_<8-hex>` using UTC. Verify that the returned session folder is directly inside the named parent. When moving a staged export into its final location, keep the named parent and UUID subfolders and verify them there.
+- Example parent: `/mnt5/client_issues/liveness/mydid/2026-12-08_xiaomi-mi-8_case-78083205/`.
 
 ## Standalone service
 
@@ -32,7 +41,7 @@ Verify `/health` and read the new source if the API or paths differ. If running 
 
 ## Run an export
 
-1. Send `POST /exports` with JSON fields `session_id`, `destination`, and `mode`. Use a structured HTTP client with JSON serialization and bounded timeouts. The destination is a host path on .49.
+1. Send `POST /exports` with the session UUID as `session_id`, the required named parent as `destination`, and the selected `mode`. Use structured JSON and bounded timeouts.
 2. Retain the returned job `id`. Poll `GET /exports/{id}` until the job leaves `queued` or `running`. Keep progress updates concise; do not submit duplicate jobs merely because a request or poll timed out. Check persisted job records if necessary.
 3. Interpret `success`, `partial`, `not_found`, `failed`, and `interrupted` distinctly. Surface errors or warnings. An interrupted export retains its files; a new export creates a fresh folder.
 4. Verify the returned host destination and `export_manifest.json`. Check file counts, MyKad availability, and checksums when host access is available. Do not claim local verification if only the API result was available.
