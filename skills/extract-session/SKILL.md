@@ -16,13 +16,11 @@ Use the standalone Issue Extractor to download every stored file for the request
 
 ## Required export folder naming
 
-- Before submitting any export, resolve the case or session identifiers and build the required parent folder `<selected-root>/YYYY-MM-DD_<device>_case-<case-id>/`. Resolve a numeric case ID to its session UUID in the selected environment using read-only access. If the match is ambiguous, ask which session to export.
-- Use the requested export date, or today's date in `Asia/Kuala_Lumpur` if none was supplied. Format the verified manufacturer and model as lowercase, hyphen-separated words, such as `xiaomi-mi-8`. Use `unknown-device` when the device is unknown and `mixed-devices` for an unanchored batch spanning models.
-- Use the originating case ID for every session in a related batch. For a single session without a case ID, use `session-<session-uuid>` as the final component. For a batch without an originating case, use `batch`. Use letters, digits, and hyphens within each component, with underscores as separators.
-- Use a supplied final parent path as-is only when its basename matches the required format for the export. Treat a bare root or a manually named folder as a base and create the required parent beneath it. If the user requires an exact path that does not match the format, resolve the conflict before submitting an export.
-- Apply this rule to manual, temporary, and staged exports as well. Pass the full named parent explicitly as `destination` on every `POST /exports` request. Never submit a bare base path or omit `destination`. Announce the chosen parent and any default date, device label, or environment before submitting.
-- Issue Extractor creates the session UUID subfolder. On collision, it appends `_YYYYMMDDTHHMMSS_<8-hex>` using UTC. Verify that the returned session folder is directly inside the named parent. When moving a staged export into its final location, keep the named parent and UUID subfolders and verify them there.
-- Example parent: `/mnt5/client_issues/liveness/mydid/2026-12-08_xiaomi-mi-8_case-78083205/`.
+- Use `<selected-root>/YYYY-MM-DD_<remark>/<uuid-or-case-id>/` for every export, including manual, temporary, and batch exports. Keep the remark short and within one folder name. Use the user's remark when supplied, otherwise use a short description of the request.
+- Use the requested export date, or today's date in `Asia/Kuala_Lumpur` if none was supplied. Treat a supplied path as the base unless it already names the matching dated remark folder. Announce the chosen parent and any default values before submitting.
+- Pass the dated remark folder explicitly as `destination` on every `POST /exports` request. Use the session UUID for `session_id`. Resolve a case ID to its session UUID in the selected environment using read-only access. Ask which session to export if the match is ambiguous.
+- Issue Extractor creates the UUID child folder. On collision it adds a UTC timestamp and an eight-character suffix. A case ID can also name the child folder when organizing a verified export by case. Keep the dated remark parent when archiving, and verify the final child path and the manifest's session UUID.
+- Example: `/mnt5/client_issues/liveness/mydid/2026-12-21_liveness-review/79374383/`.
 
 ## Standalone service
 
