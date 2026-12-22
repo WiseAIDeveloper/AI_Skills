@@ -1,6 +1,6 @@
 ---
 name: extract-session
-description: Export all available liveness or eKYC session files and database records using the standalone Issue Extractor. Ask where to save the export, offering /mnt5/client_issues/idfraud/mcash/ as the default. Use for session data exports, not Codex conversations or browser login sessions.
+description: Export liveness or eKYC session files and database records using the standalone Issue Extractor. Suggest a destination based on the component and client, or use the path the user provides.
 ---
 
 # Extract session
@@ -9,18 +9,16 @@ Use the standalone Issue Extractor to download every stored file for the request
 
 ## Inputs
 
-- Obtain the session ID or explicit list of IDs from the conversation. Ask for missing IDs; never choose unrelated sessions as examples.
-- Unless a destination has already been specified for this extraction, ask: “Where should I extract the session? The default is `/mnt5/client_issues/idfraud/mcash/`.” Offer the default first when the text-input tool supports suggested answers. If IDs are also missing, ask for both together.
-- An explicit destination or “use the default” answers the question. Do not ask again once answered. Wait for the destination answer before extraction; continue read-only preparation while waiting.
+- Obtain the requested case or session IDs. Resolve a case ID to its session UUID in the selected environment using read-only access. Ask for missing IDs or an environment choice when the case match is ambiguous.
 - Default to `AUTO` unless the user specifies `LIVE`, `MIMOS`, or `DEMO`. AUTO selects the first matching environment in that order.
 
-## Required export folder naming
+## Suggest the export path
 
-- Use `<selected-root>/YYYY-MM-DD_<remark>/<uuid-or-case-id>/` for every export, including manual, temporary, and batch exports. Keep the remark short and within one folder name. Use the user's remark when supplied, otherwise use a short description of the request.
-- Use the requested export date, or today's date in `Asia/Kuala_Lumpur` if none was supplied. Treat a supplied path as the base unless it already names the matching dated remark folder. Announce the chosen parent and any default values before submitting.
-- Pass the dated remark folder explicitly as `destination` on every `POST /exports` request. Use the session UUID for `session_id`. Resolve a case ID to its session UUID in the selected environment using read-only access. Ask which session to export if the match is ambiguous.
-- Issue Extractor creates the UUID child folder. On collision it adds a UTC timestamp and an eight-character suffix. A case ID can also name the child folder when organizing a verified export by case. Keep the dated remark parent when archiving, and verify the final child path and the manifest's session UUID.
-- Example: `/mnt5/client_issues/liveness/mydid/2026-12-21_liveness-review/79374383/`.
+- If the user explicitly provides a complete folder path for the export, use it as given. An explicit path takes precedence over the suggested layout, and missing naming details do not require a follow-up in this case.
+- Otherwise, suggest `/mnt5/client_issues/<component>/<client>/YYYY-MM-DD_<remark>/<uuid_or_caseid>/` for single, batch, manual, and temporary exports. If the user supplies only a base directory, keep that base and add the applicable missing folders.
+- Get the component, client, and remark from the user's request, available export data, or read-only case metadata. Ask directly for any values that remain missing or ambiguous before submitting an export. Use the requested export date, or today's date in `Asia/Kuala_Lumpur` if none was supplied.
+- Before submitting, show the proposed full path or the shared parent for a batch. State any default date or environment. For example, `/mnt5/client_issues/liveness/mydid/2026-12-21_liveness-review/79374383/`.
+- Pass the chosen parent explicitly as the API `destination`. Issue Extractor creates the UUID child folder and adds a UTC timestamp and an eight-character suffix on collision. If the user explicitly supplied the exact session folder, use it as the final location. When Issue Extractor returns a different child name, verify the result and place it in the supplied folder without overwriting existing data. Verify the final path and the manifest's session UUID.
 
 ## Standalone service
 
@@ -31,7 +29,6 @@ Use the standalone Issue Extractor to download every stored file for the request
 | Container | `issue_extractor` |
 | New extraction code | `/home/jingjie/services/issue extractor/issue_extractor/extraction.py` |
 | Job records | `/home/jingjie/services/issue extractor/data/jobs/` |
-| Default destination | `/mnt5/client_issues/idfraud/mcash/` |
 
 Alex's original Issue Manager at `10.1.1.49:8208`, container `liveness_issue_platform`, and source `/home/alexkoh/liveness_issue_reporting` are separate. Do not modify or deploy that service for this workflow. Its copied helpers are already included in the new project.
 
@@ -39,7 +36,7 @@ Verify `/health` and read the new source if the API or paths differ. If running 
 
 ## Run an export
 
-1. Send `POST /exports` with the session UUID as `session_id`, the required named parent as `destination`, and the selected `mode`. Use structured JSON and bounded timeouts.
+1. Send `POST /exports` with the session UUID as `session_id`, the chosen parent as `destination`, and the selected `mode`. Use structured JSON and bounded timeouts.
 2. Retain the returned job `id`. Poll `GET /exports/{id}` until the job leaves `queued` or `running`. Keep progress updates concise; do not submit duplicate jobs merely because a request or poll timed out. Check persisted job records if necessary.
 3. Interpret `success`, `partial`, `not_found`, `failed`, and `interrupted` distinctly. Surface errors or warnings. An interrupted export retains its files; a new export creates a fresh folder.
 4. Verify the returned host destination and `export_manifest.json`. Check file counts, MyKad availability, and checksums when host access is available. Do not claim local verification if only the API result was available.
