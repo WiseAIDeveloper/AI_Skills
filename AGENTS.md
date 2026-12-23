@@ -12,7 +12,8 @@ This repository maintains reusable agent skills for deployment, host preparation
   sudo ln -sfnT /home/common/ai-skills/skills/ai-team /etc/codex/skills/ai-team
   ```
 
-- Start a fresh Codex session after changing the link or updating the shared skill.
+- From the checkout, run `./scripts/link-codex-skills.sh` to link all standalone skills into `~/.agents/skills/`. Run it again when adding skills. It keeps existing correct links and reports conflicting paths.
+- Start a fresh Codex session after adding links or updating a skill.
 
 # Architecture
 

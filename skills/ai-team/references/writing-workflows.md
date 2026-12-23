@@ -7,6 +7,7 @@
 
 ## Publish each addition
 
-1. Verify the new skill, workflow, or reference and its entry-point links.
-2. Stage and commit the new files and the related changes for that addition.
-3. Push the commit to the current branch's upstream. Confirm that the push succeeds and report any failure.
+1. For a new standalone skill, run `./scripts/link-codex-skills.sh` from the checkout to register it in `~/.agents/skills/`.
+2. Verify the new skill, workflow, or reference and its entry-point links.
+3. Stage and commit the new files and the related changes for that addition.
+4. Push the commit to the current branch's upstream. Confirm that the push succeeds and report any failure.
