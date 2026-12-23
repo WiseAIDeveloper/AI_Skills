@@ -1,4 +1,0 @@
-interface:
-  display_name: "MyDigi JMeter Notion Report"
-  short_description: "Publish verified MyDigi performance reports"
-  default_prompt: "Use $mydigi-jmeter-notion-report to publish verified MyDigi performance reports."
